@@ -1,0 +1,37 @@
+شروع از اینجا — مسیر بالینی ۱٫۰٫۲
+================================
+
+روش پیشنهادی: ساخت APK با GitHub Actions
+----------------------------------------
+
+1) فایل ZIP را استخراج کن.
+2) محتویات داخل پوشه را در ریشه یک Repository جدید GitHub بارگذاری کن.
+3) مطمئن شو pubspec.yaml و پوشه .github مستقیماً در ریشه Repository هستند.
+4) وارد زبانه Actions شو و workflow با نام Build Masir Balini APK را باز کن.
+5) پس از سبزشدن اجرا، Artifact با نام masir-balini-apk-... را دانلود کن.
+6) فایل app-release.apk داخل Artifact قرار دارد.
+
+راهنمای خیلی ساده آپلود: UPLOAD_TO_GITHUB_FA.txt
+راهنمای کامل: GITHUB_APK_FA.md
+
+ساخت محلی روی Windows
+----------------------
+
+1) Git، Flutter Stable و Android Studio را نصب کن.
+2) افزونه Flutter را در Android Studio نصب کن.
+3) 01_PREPARE_PROJECT.bat را اجرا کن.
+4) برای اجرا روی گوشی، USB Debugging را فعال و 02_RUN_ON_PHONE.bat را اجرا کن.
+5) برای ساخت Release APK، فایل 03_BUILD_APK.bat را اجرا کن.
+
+مسیر خروجی محلی:
+build\app\outputs\flutter-apk\app-release.apk
+
+فایل‌های مهم
+------------
+
+- GITHUB_APK_FA.md: راهنمای ساخت در GitHub
+- FIX_REPORT_FA.md: گزارش همه اصلاحات
+- VALIDATION_REPORT.md: نتایج کنترل بسته
+- tool\validate_project.py: اعتبارسنج داده‌ها و فایل‌ها
+- assets\seed\normalized_seed_v2.json: داده اولیه برنامه
+- assets\seed\clinical_psychology_plan_1405_professional_final.xlsx: فایل اکسل مبنا

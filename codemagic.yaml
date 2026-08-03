@@ -1,0 +1,47 @@
+workflows:
+  masir-balini-android:
+    name: Masir Balini Android APK
+    max_build_duration: 60
+    environment:
+      flutter: 3.44.8
+      java: 17
+    scripts:
+      - name: Show tool versions
+        script: |
+          flutter --version
+          dart --version
+          java -version
+
+      - name: Repair and verify repository layout
+        script: python3 github_prepare.py
+
+      - name: Generate Android platform safely
+        script: bash tool/prepare_android.sh
+
+      - name: Validate bundled project data
+        script: python3 tool/validate_project.py
+
+      - name: Resolve Flutter dependencies
+        script: flutter pub get
+
+      - name: Generate launcher icons
+        script: dart run flutter_launcher_icons
+
+      - name: Analyze Dart source
+        script: flutter analyze
+
+      - name: Run tests
+        script: flutter test --reporter expanded
+
+      - name: Build release APK
+        script: flutter build apk --release
+
+      - name: Verify APK and create checksum
+        script: |
+          test -s build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk \
+            > build/app/outputs/flutter-apk/app-release.apk.sha256
+
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/flutter-apk/app-release.apk.sha256

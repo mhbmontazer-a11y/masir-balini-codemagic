@@ -1,0 +1,65 @@
+PACKAGE VALIDATION - MASIR BALINI 1.0.2+3
+================================================
+
+schema_version=2
+subjects=3
+plan_days=81
+daily_reports=81
+study_units=180
+weekly_reports=12
+planned_minutes=19440
+planned_pages=2075
+planned_tests=1377
+unique_unit_codes=180
+
+WORKBOOK
+--------
+sheets=داشبورد, برنامه خرد, مرور تطبیقی, ممیزی و فرضیات, گزارش روزانه, گزارش هفتگی
+sha256=8bd7ea27c4c5bcd36ffe0f529b84c2d4cd84c6ec386412c6f88575f1dcc7d81c
+
+ASSETS
+------
+assets/seed/normalized_seed_v2.json: OK (669277 bytes)
+assets/seed/clinical_psychology_plan_1405_professional_final.xlsx: OK (204336 bytes)
+assets/branding/app_icon.png: OK (52791 bytes)
+assets/branding/app_icon_foreground.png: OK (8517 bytes)
+assets/ui/ui_reference.png: OK (1168697 bytes)
+assets/ui/ui_concept_alt.png: OK (1278532 bytes)
+
+SAMPLE BACKUP
+-------------
+integrity=ok
+subjects=3
+plan_days=81
+daily_reports=81
+study_units=180
+weekly_notes=12
+
+STATIC SOURCE CHECKS
+--------------------
+dart_files=11
+test_files=4
+dart_lexical_balance=OK
+yaml_parse=OK
+bash_syntax=OK
+workflow_structure=OK
+prepare_android_mock=OK
+radio_group_migration=OK
+file_picker_static_api=OK
+localized_number_input=OK
+generated_android_shipped=NO
+
+CI GATES
+--------
+flutter pub get
+dart run flutter_launcher_icons
+flutter analyze
+flutter test --reporter expanded
+flutter build apk --release
+APK existence and SHA-256 verification
+
+IMPORTANT
+---------
+Flutter SDK and Android SDK were unavailable in the local repair environment.
+Real Flutter analysis, tests, Gradle compilation, and APK creation are mandatory in GitHub Actions.
+The workflow uploads no artifact when any gate fails.

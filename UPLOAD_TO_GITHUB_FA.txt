@@ -1,0 +1,26 @@
+راهنمای کوتاه آپلود صحیح در GitHub
+=================================
+
+این نسخه ساختار پروژه را کامل و صحیح نگه می‌دارد و Workflow اصلی در این مسیر است:
+.github/workflows/main.yml
+
+روش پیشنهادی:
+1) فایل ZIP را Extract All کنید.
+2) وارد پوشه masir_balini_app_github_ready_v1_0_2 شوید.
+3) در مخزن GitHub قبلی، فایل‌های اشتباه فعلی را حذف کنید؛ یا یک مخزن جدید بسازید.
+4) در GitHub بزنید: Add file > Upload files
+5) پوشه‌ها و فایل‌ها را از File Explorer با Drag & Drop داخل صفحه رها کنید.
+   از کادر انتخاب فایل، فایل‌های پیدا شده با Search را انتخاب نکنید؛ این کار پوشه‌ها را تخت می‌کند.
+6) قبل از Commit باید در صفحه اصلی این موارد دیده شوند:
+   lib/   assets/   test/   tool/   .github/   pubspec.yaml
+7) Commit changes را بزنید.
+8) به Actions > Build Masir Balini APK بروید و Run workflow را بزنید.
+9) پس از سبز شدن، پایین اجرای Workflow از Artifacts فایل masir-balini-apk را دانلود کنید.
+
+نکته:
+Workflow جدید یک مرحله Repair and verify repository layout دارد. اگر فایل‌ها به‌اشتباه تخت
+آپلود شوند، تا حد ممکن ساختار را موقتاً برای همان Build ترمیم می‌کند و اگر چیزی کم باشد، نام
+فایل‌های ناقص را واضح اعلام می‌کند.
+
+فایل build.yml در ریشه لازم نیست. فقط فایل زیر Workflow معتبر است:
+.github/workflows/main.yml
